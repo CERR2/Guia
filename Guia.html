@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan STM32 Completo - 21 Días</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #0ea5e9;
+            --accent: #8b5cf6;
+            --light: #f0f9ff;
+            --dark: #0f172a;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --block1: #2563eb;
+            --block2: #8b5cf6;
+            --block3: #0ea5e9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--block1), var(--block2), var(--block3));
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #0ea5e9, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto 25px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            background: rgba(30, 41, 59, 0.7);
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 180px;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .plan-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .block {
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            position: relative;
+        }
+        
+        .block::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .block-1::before {
+            background: var(--block1);
+        }
+        
+        .block-2::before {
+            background: var(--block2);
+        }
+        
+        .block-3::before {
+            background: var(--block3);
+        }
+        
+        .block-header {
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .block-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .block-1 .block-title {
+            color: var(--block1);
+        }
+        
+        .block-2 .block-title {
+            color: var(--block2);
+        }
+        
+        .block-3 .block-title {
+            color: var(--block3);
+        }
+        
+        .block-subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+        
+        .days-container {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .days-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .days-container::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 4px;
+        }
+        
+        .days-container::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+        
+        .day-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .block-1 .day-card {
+            border-left: 4px solid var(--block1);
+        }
+        
+        .block-2 .day-card {
+            border-left: 4px solid var(--block2);
+        }
+        
+        .block-3 .day-card {
+            border-left: 4px solid var(--block3);
+        }
+        
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .day-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .day-title {
+            font-size: 1.3rem;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+        
+        .task-content {
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+        
+        .content-section {
+            margin-bottom: 12px;
+        }
+        
+        .section-title {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .resources {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .resource-list {
+            list-style: none;
+            padding-left: 10px;
+        }
+        
+        .resource-list li {
+            margin-bottom: 6px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        
+        .resource-list li:before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .resource-link {
+            color: #93c5fd;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .resource-link:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+        
+        .btn-complete {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-complete:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+        
+        .btn-completed {
+            background: #374151;
+            color: #9ca3af;
+            cursor: default;
+        }
+        
+        .btn-help {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-help:hover {
+            background: #7c3aed;
+            transform: scale(1.05);
+        }
+        
+        .progress-container {
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .progress-bar {
+            height: 25px;
+            background: #1e293b;
+            border-radius: 12px;
+            margin: 20px auto;
+            max-width: 800px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--block1), var(--block2), var(--block3));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 12px;
+        }
+        
+        .progress-text {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #94a3b8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .completed-count {
+            font-weight: bold;
+            color: var(--success);
+            font-size: 1.4rem;
+        }
+        
+        .motivation {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 15px;
+            font-style: italic;
+            color: #94a3b8;
+            border-left: 4px solid var(--accent);
+            position: relative;
+        }
+        
+        .motivation::before {
+            content: """;
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 3rem;
+            color: var(--accent);
+            opacity: 0.2;
+        }
+        
+        .prompt-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .prompt-content {
+            background: rgba(15, 23, 42, 0.95);
+            width: 90%;
+            max-width: 700px;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.5);
+            border: 1px solid var(--accent);
+            position: relative;
+        }
+        
+        .prompt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .prompt-title {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .close-btn:hover {
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+        
+        .prompt-body {
+            background: rgba(30, 41, 59, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            font-family: monospace;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            white-space: pre-wrap;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            position: relative;
+        }
+        
+        .prompt-body::before {
+            content: "PROMPT";
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.8rem;
+            padding: 2px 10px;
+            border-radius: 5px;
+            font-family: sans-serif;
+        }
+        
+        .prompt-footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .copy-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 20px auto 10px;
+            transition: all 0.2s ease;
+        }
+        
+        .copy-btn:hover {
+            background: #7c3aed;
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 768px) {
+            .plan-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat-box {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Plan STM32 Completo - 21 Días</h1>
+            <p class="subtitle">Preparación profesional para ingenieros biomédicos con enfoque en proyectos médicos</p>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-value">21</div>
+                    <div class="stat-label">Días</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">40</div>
+                    <div class="stat-label">Minutos/Día</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Bloques</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">Simuladores</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-text">Tu progreso: <span class="completed-count">0</span> de 21 días completados</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+        
+        <div class="plan-container">
+            <!-- Bloque 1: Fundamentos -->
+            <div class="block block-1">
+                <div class="block-header">
+                    <h2 class="block-title">Bloque 1: Fundamentos</h2>
+                    <p class="block-subtitle">Días 1-7: Electrónica y Programación</p>
+                </div>
+                
+                <div class="days-container" id="block1-days">
+                    <!-- Días generados por JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Bloque 2: Simulación -->
+            <div class="block block-2">
+                <div class="block-header">
+                    <h2 class="block-title">Bloque 2: Simulación</h2>
+                    <p class="block-subtitle">Días 8-14: Práctica con Simuladores</p>
+                </div>
+                
+                <div class="days-container" id="block2-days">
+                    <!-- Días generados por JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Bloque 3: Proyecto -->
+            <div class="block block-3">
+                <div class="block-header">
+                    <h2 class="block-title">Bloque 3: Proyecto</h2>
+                    <p class="block-subtitle">Días 15-21: Proyecto Biomédico</p>
+                </div>
+                
+                <div class="days-container" id="block3-days">
+                    <!-- Días generados por JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="motivation">
+            <p>"Como ingeniero biomédico, tienes una ventaja única: comprendes las necesidades clínicas. Combina ese conocimiento con habilidades técnicas para crear soluciones que transformen la medicina."</p>
+        </div>
+    </div>
+    
+    <!-- Modal para mostrar el prompt -->
+    <div class="prompt-modal" id="prompt-modal">
+        <div class="prompt-content">
+            <div class="prompt-header">
+                <h3 class="prompt-title">Prompt Específico</h3>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="prompt-body" id="prompt-text">
+                <!-- Texto del prompt se inserta aquí -->
+            </div>
+            <button class="copy-btn" id="copy-prompt">
+                <i class="fas fa-copy"></i> Copiar Prompt
+            </button>
+            <div class="prompt-footer">
+                Copia este prompt y pégamelo cuando necesites ayuda específica para este día
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos completos para los 21 días
+        const planData = {
+            block1: [
+                {
+                    day: 1,
+                    title: "C para Embebidos",
+                    content: "Punteros, estructuras, operaciones a nivel de bits",
+                    resources: [
+                        "Curso C para Embebidos (YouTube)",
+                        "Ejercicios prácticos de punteros"
+                    ],
+                    exercise: "Simular manipulación de registros GPIO con papel y lápiz",
+                    prompt: "Soy un ingeniero biomédico aprendiendo STM32. Hoy es el día 1 del plan: 'C para Embebidos'. Necesito ayuda con punteros y operaciones a nivel de bits específicamente para microcontroladores. Por favor explícame cómo usar punteros para acceder a registros de hardware y cómo las operaciones de bits me ayudan a configurar periféricos. Dame ejemplos prácticos relacionados con dispositivos médicos."
+                },
+                {
+                    day: 2,
+                    title: "Electrónica Básica",
+                    content: "Pull-up/pull-down, protección de pines, ADC",
+                    resources: [
+                        "Electrónica Práctica (PDF)",
+                        "Simulación de circuitos básicos"
+                    ],
+                    exercise: "Diseñar circuito para leer sensor de temperatura (simulado)",
+                    prompt: "Estoy en el día 2: 'Electrónica Básica'. Como ingeniero biomédico, necesito entender cómo diseñar circuitos de acondicionamiento de señal para sensores médicos. Explícame los conceptos de pull-up/pull-down y protección de pines en el contexto de interfaces con sensores de temperatura y flujo. Proporciona ejemplos de circuitos típicos usados en dispositivos médicos."
+                },
+                {
+                    day: 3,
+                    title: "Comunicaciones",
+                    content: "UART, I2C, SPI (protocolos y diagramas de tiempo)",
+                    resources: [
+                        "Protocolos Explicados (YouTube)",
+                        "Diagramas de tiempo interactivos"
+                    ],
+                    exercise: "Depurar mentalmente un código I2C con errores",
+                    prompt: "Hoy es día 3: 'Comunicaciones'. Necesito comprender las diferencias entre UART, I2C y SPI para conectar sensores biomédicos a STM32. Enfócate en cómo elegir el protocolo adecuado para sensores de flujo, temperatura y otros parámetros fisiológicos. Proporciona ejemplos de diagramas de tiempo y casos de depuración comunes en sistemas médicos."
+                },
+                {
+                    day: 4,
+                    title: "ADC + PWM",
+                    content: "Resolución, sampling rate, duty cycle",
+                    resources: [
+                        "STM32 ADC Tutorial (PDF)",
+                        "Guía de configuración ADC"
+                    ],
+                    exercise: "Calcular valores ADC para un sensor de flujo simulado",
+                    prompt: "Día 4: 'ADC + PWM'. Como futuro desarrollador de dispositivos médicos, necesito entender cómo configurar el ADC para muestrear señales fisiológicas y cómo usar PWM para controlar motores en equipos médicos. Explícame cómo calcular la frecuencia de muestreo necesaria para un sensor de flujo y cómo configurar PWM para una bomba peristáltica. Incluye ejemplos de código."
+                },
+                {
+                    day: 5,
+                    title: "RTOS Conceptual",
+                    content: "Tareas, colas, semáforos (FreeRTOS)",
+                    resources: [
+                        "FreeRTOS para Principiantes",
+                        "Diagramas de tareas"
+                    ],
+                    exercise: "Diagramar tareas para un lavador ELISA",
+                    prompt: "Estoy en el día 5: 'RTOS Conceptual'. Necesito ayuda para diseñar la estructura de tareas de FreeRTOS para un lavador ELISA automatizado. Explícame cómo dividir las funcionalidades en tareas independientes (movimiento, lectura de sensores, control de temperatura) y cómo usar colas y semáforos para su coordinación. Proporciona un diagrama conceptual."
+                },
+                {
+                    day: 6,
+                    title: "Herramientas",
+                    content: "STM32CubeIDE, STM32CubeMX, GDB",
+                    resources: [
+                        "Instalación y Primeros Pasos (YouTube)",
+                        "Plantillas de proyecto"
+                    ],
+                    exercise: "Configurar proyecto virtual en STM32CubeMX",
+                    prompt: "Día 6: 'Herramientas'. Necesito una guía paso a paso para configurar un proyecto STM32 para un dispositivo médico usando STM32CubeMX. Enfócate en la selección de periféricos típicos (ADC, PWM, UART) y cómo generar el código base. Incluye consejos para ingenieros biomédicos que se inician en desarrollo embebido."
+                },
+                {
+                    day: 7,
+                    title: "Lectura de Datasheets",
+                    content: "Buscar información clave en documentos ST",
+                    resources: [
+                        "Datasheet STM32F4",
+                        "Guía de referencia rápida"
+                    ],
+                    exercise: "Identificar pines para UART2 en tu micro",
+                    prompt: "Hoy es día 7: 'Lectura de Datasheets'. Enséñame cómo encontrar eficientemente información crítica en los documentos técnicos de STM32, específicamente para aplicaciones médicas. ¿Cómo identificar los pines para comunicación con sensores, requisitos de energía, y características de seguridad relevantes para dispositivos médicos? Proporciona un ejemplo con un sensor de flujo."
+                }
+            ],
+            block2: [
+                {
+                    day: 8,
+                    title: "Simulación GPIO",
+                    content: "Control de LEDs y botones",
+                    resources: [
+                        "Wokwi STM32 Simulator",
+                        "Guía de configuración"
+                    ],
+                    exercise: "Programar secuencia de LEDs para un indicador de estado",
+                    prompt: "Día 8: 'Simulación GPIO'. Necesito simular la interfaz de usuario de un dispositivo médico usando GPIO. Ayúdame a crear una secuencia de LEDs que indique estados del sistema (listo, en proceso, error) usando Wokwi. Proporciona código de ejemplo y consejos para una interfaz intuitiva en equipos médicos."
+                },
+                {
+                    day: 9,
+                    title: "Simulación ADC",
+                    content: "Lectura de sensores (ej: potenciómetro virtual)",
+                    resources: [
+                        "Proteus para STM32 (Tutorial)",
+                        "Biblioteca de sensores virtuales"
+                    ],
+                    exercise: "Simular lectura de un sensor de pH",
+                    prompt: "Estoy en día 9: 'Simulación ADC'. Necesito simular la lectura de un sensor de pH en Proteus. Explícame cómo configurar el ADC para esta señal y cómo convertir los valores a pH. Incluye consideraciones de calibración y filtrado de señal típicas en aplicaciones médicas."
+                },
+                {
+                    day: 10,
+                    title: "Control de Motores",
+                    content: "PWM para DC y paso a paso",
+                    resources: [
+                        "Simulación Motor en Wokwi",
+                        "Cálculo PWM para bombas"
+                    ],
+                    exercise: "Calcular PWM para velocidad de bomba peristáltica",
+                    prompt: "Día 10: 'Control de Motores'. Necesito controlar una bomba peristáltica virtual con PWM. Ayúdame a calcular los parámetros PWM para diferentes velocidades de flujo y a implementar el control en simulación. Considera aspectos de precisión requeridos en infusiones médicas."
+                },
+                {
+                    day: 11,
+                    title: "UART Virtual",
+                    content: "Comunicación PC-STM32 (monitor serie)",
+                    resources: [
+                        "Termite (Monitor Serie)",
+                        "Protocolo de comunicación"
+                    ],
+                    exercise: "Enviar comandos desde PC para controlar simulación",
+                    prompt: "Hoy es día 11: 'UART Virtual'. Necesito implementar un protocolo de comunicación UART entre un PC y STM32 simulado para controlar un dispositivo médico. Diseña un protocolo simple para comandos como iniciar/parar, ajustar parámetros y leer sensores. Proporciona código para ambos lados."
+                },
+                {
+                    day: 12,
+                    title: "I2C/SPI Simulado",
+                    content: "Comunicación con sensores (ej: acelerómetro)",
+                    resources: [
+                        "Simulación I2C en Falstad",
+                        "Bibliotecas de sensores"
+                    ],
+                    exercise: "Debuggear comunicación con sensor ficticio",
+                    prompt: "Día 12: 'I2C/SPI Simulado'. Estoy simulando la conexión de múltiples sensores médicos (temperatura, presión) vía I2C. Ayúdame a resolver problemas típicos de comunicación: direcciones incorrectas, ruido eléctrico, sincronización. Proporciona estrategias de depuración y código de ejemplo robusto."
+                },
+                {
+                    day: 13,
+                    title: "Timers e Interrupciones",
+                    content: "Temporizaciones precisas",
+                    resources: [
+                        "Documentación TIMERS ST",
+                        "Ejemplos de interrupciones"
+                    ],
+                    exercise: "Programar interrupción para muestreo cada 100ms",
+                    prompt: "Estoy en día 13: 'Timers e Interrupciones'. Necesito implementar muestreo periódico de sensores médicos usando interrupciones de timer. Explícame cómo configurar un timer para muestreo preciso cada 100ms y cómo manejar las interrupciones sin perder datos. Considera requisitos de tiempo real en dispositivos médicos."
+                },
+                {
+                    day: 14,
+                    title: "FreeRTOS Simulado",
+                    content: "Multitarea en proyecto integrado",
+                    resources: [
+                        "FreeRTOS Simulator (Windows)",
+                        "Patrones de diseño RTOS"
+                    ],
+                    exercise: "Simular dos tareas: control motor + lectura sensor",
+                    prompt: "Día 14: 'FreeRTOS Simulado'. Necesito implementar un sistema multitarea para un dispositivo médico simulando: 1) Control de motor, 2) Lectura de sensores, 3) Comunicación. Ayúdame a definir prioridades, compartir datos entre tareas y manejar errores. Proporciona un diagrama de tareas y código base."
+                }
+            ],
+            block3: [
+                {
+                    day: 15,
+                    title: "Diseño de Proyecto",
+                    content: "Descomposición de un lavador ELISA",
+                    resources: [
+                        "Ejemplo Proyecto Embebido",
+                        "Diagramas funcionales"
+                    ],
+                    exercise: "Diagramar bloques funcionales del sistema",
+                    prompt: "Hoy es día 15: 'Diseño de Proyecto'. Estoy diseñando un lavador ELISA automatizado. Ayúdame a descomponer el sistema en módulos de hardware y software: movimiento XYZ, dispensación de líquidos, control de temperatura, interfaz de usuario. Proporciona un diagrama de bloques y considera requisitos médicos como precisión y esterilidad."
+                },
+                {
+                    day: 16,
+                    title: "Circuitos Críticos",
+                    content: "Sensores de flujo, control de temperatura",
+                    resources: [
+                        "Diseño con Sensores Médicos",
+                        "Circuitos de referencia"
+                    ],
+                    exercise: "Diseñar circuito para sensor óptico de burbujas",
+                    prompt: "Día 16: 'Circuitos Críticos'. Necesito diseñar un circuito para detectar burbujas en un sistema de fluidos médico usando un sensor óptico. Explícame el diseño completo: selección de componentes, acondicionamiento de señal y conexión a STM32. Considera aspectos de seguridad y confiabilidad médica."
+                },
+                {
+                    day: 17,
+                    title: "Control de Motores",
+                    content: "Precisión en movimiento lineal (pipetas)",
+                    resources: [
+                        "Control Motor Paso a Paso",
+                        "Bibliotecas de movimiento"
+                    ],
+                    exercise: "Calcular pasos para desplazamiento exacto",
+                    prompt: "Estoy en día 17: 'Control de Motores'. Necesito controlar un motor paso a paso para desplazar una pipeta con precisión de 0.1mm. Ayúdame a calcular los pasos necesarios, configurar los drivers y programar secuencias de movimiento suave. Incluye consideraciones para evitar vibraciones en entornos médicos sensibles."
+                },
+                {
+                    day: 18,
+                    title: "Seguridad",
+                    content: "Validación de datos, watchdog timer",
+                    resources: [
+                        "Buenas Prácticas STM32",
+                        "Guía de seguridad médica"
+                    ],
+                    exercise: "Implementar checksum en comunicación UART simulado",
+                    prompt: "Día 18: 'Seguridad'. Para un dispositivo médico, necesito implementar medidas de seguridad: watchdog timer, checksum en comunicaciones y validación de datos críticos. Proporciona ejemplos específicos para un sistema de control de fluidos donde un fallo podría tener consecuencias graves."
+                },
+                {
+                    day: 19,
+                    title: "Depuración Efectiva",
+                    content: "Técnicas con logs y breakpoints",
+                    resources: [
+                        "GDB para STM32",
+                        "Estrategias de depuración"
+                    ],
+                    exercise: "Depurar código de simulación con GDB",
+                    prompt: "Hoy es día 19: 'Depuración Efectiva'. Enséñame técnicas avanzadas de depuración para sistemas embebidos médicos: cómo usar GDB con STM32, implementar sistemas de logging robustos y analizar fallos críticos. Proporciona un flujo de trabajo para diagnosticar problemas en un sistema de control de temperatura médico."
+                },
+                {
+                    day: 20,
+                    title: "Documentación",
+                    content: "Comentar código, usar Git",
+                    resources: [
+                        "Git para Embebidos",
+                        "Plantillas de documentación"
+                    ],
+                    exercise: "Crear repositorio virtual para tu proyecto",
+                    prompt: "Día 20: 'Documentación'. Necesito establecer buenas prácticas de documentación para un proyecto médico con STM32. Enséñame cómo estructurar comentarios en el código, organizar un repositorio Git, y documentar requisitos regulatorios. Proporciona una plantilla de documentación para dispositivos médicos embebidos."
+                },
+                {
+                    day: 21,
+                    title: "Integración",
+                    content: "Plan de pruebas y validación",
+                    resources: [
+                        "Plantilla Test Cases",
+                        "Protocolos de validación"
+                    ],
+                    exercise: "Escribir casos de prueba para el lavador ELISA",
+                    prompt: "Último día (21): 'Integración'. Ayúdame a crear un plan completo de pruebas y validación para un lavador ELISA basado en STM32. Incluye pruebas unitarias, de integración, de rendimiento y validación clínica. Considera requisitos regulatorios para dispositivos médicos y proporciona una plantilla de casos de prueba."
+                }
+            ]
+        };
+
+        // Función para generar las tarjetas de día
+        function generateDayCards(blockId, blockData) {
+            const container = document.getElementById(blockId);
+            container.innerHTML = '';
+            
+            blockData.forEach(day => {
+                const dayCard = document.createElement('div');
+                dayCard.className = 'day-card';
+                dayCard.dataset.day = day.day;
+                
+                // Crear contenido de la tarjeta
+                dayCard.innerHTML = `
+                    <div class="day-header">
+                        <div class="day-number">Día ${day.day}</div>
+                        <div class="day-title">${day.title}</div>
+                    </div>
+                    <div class="task-content">
+                        <div class="content-section">
+                            <div class="section-title"><i class="fas fa-book-open"></i> Contenido</div>
+                            <p>${day.content}</p>
+                        </div>
+                        <div class="content-section">
+                            <div class="section-title"><i class="fas fa-tasks"></i> Ejercicio</div>
+                            <p>${day.exercise}</p>
+                        </div>
+                        <div class="resources">
+                            <div class="section-title"><i class="fas fa-link"></i> Recursos</div>
+                            <ul class="resource-list">
+                                ${day.resources.map(resource => `<li>${resource}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button class="btn btn-complete"><i class="fas fa-check"></i> Completado</button>
+                        <button class="btn btn-help"><i class="fas fa-question-circle"></i> Ayuda Específica</button>
+                    </div>
+                `;
+                
+                container.appendChild(dayCard);
+            });
+        }
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generar los días para cada bloque
+            generateDayCards('block1-days', planData.block1);
+            generateDayCards('block2-days', planData.block2);
+            generateDayCards('block3-days', planData.block3);
+            
+            // Variables globales
+            const progressFill = document.getElementById('progress-fill');
+            const completedCount = document.querySelector('.completed-count');
+            let completedDays = 0;
+            
+            // Completar día
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.btn-complete')) {
+                    const button = e.target.closest('.btn-complete');
+                    const dayCard = button.closest('.day-card');
+                    
+                    if (!dayCard.classList.contains('completed')) {
+                        dayCard.classList.add('completed');
+                        button.innerHTML = '<i class="fas fa-check"></i> Completado';
+                        button.classList.remove('btn-complete');
+                        button.classList.add('btn-completed');
+                        
+                        completedDays++;
+                        updateProgress();
+                        
+                        // Mostrar mensaje de motivación
+                        if (completedDays === 1) {
+                            showMotivation('¡Excelente comienzo! El primer paso es siempre el más importante.');
+                        } else if (completedDays === 7) {
+                            showMotivation('¡Primer bloque completado! Has establecido una base sólida para los desafíos que vienen.');
+                        } else if (completedDays === 14) {
+                            showMotivation('¡Segundo bloque completado! Tu habilidad con simuladores te prepara para el hardware real.');
+                        } else if (completedDays === 21) {
+                            showMotivation('¡Felicidades! Has completado todo el plan. Estás listo para comenzar con tu placa NUCLEO y desarrollar proyectos biomédicos profesionales.');
+                        }
+                    }
+                }
+                
+                // Ayuda específica
+                if (e.target.closest('.btn-help')) {
+                    const button = e.target.closest('.btn-help');
+                    const dayCard = button.closest('.day-card');
+                    const dayNumber = dayCard.dataset.day;
+                    
+                    // Determinar a qué bloque pertenece
+                    let dayData;
+                    if (dayCard.parentElement.id === 'block1-days') {
+                        dayData = planData.block1.find(d => d.day == dayNumber);
+                    } else if (dayCard.parentElement.id === 'block2-days') {
+                        dayData = planData.block2.find(d => d.day == dayNumber);
+                    } else {
+                        dayData = planData.block3.find(d => d.day == dayNumber);
+                    }
+                    
+                    // Mostrar el prompt en el modal
+                    document.getElementById('prompt-text').textContent = dayData.prompt;
+                    document.getElementById('prompt-modal').style.display = 'flex';
+                    
+                    // Destacar la tarjeta
+                    dayCard.style.transform = 'scale(1.03)';
+                    dayCard.style.boxShadow = '0 10px 25px rgba(139, 92, 246, 0.5)';
+                    setTimeout(() => {
+                        dayCard.style.transform = '';
+                        dayCard.style.boxShadow = '';
+                    }, 2000);
+                }
+            });
+            
+            // Actualizar progreso
+            function updateProgress() {
+                const percentage = (completedDays / 21) * 100;
+                progressFill.style.width = `${percentage}%`;
+                completedCount.textContent = completedDays;
+            }
+            
+            // Mostrar mensaje de motivación
+            function showMotivation(message) {
+                const motivationBox = document.querySelector('.motivation');
+                motivationBox.innerHTML = `<p>"${message}"</p>`;
+                motivationBox.style.borderLeftColor = '#10b981';
+                motivationBox.style.animation = 'pulse 2s';
+                
+                setTimeout(() => {
+                    motivationBox.style.animation = '';
+                }, 2000);
+            }
+            
+            // Cerrar modal
+            document.getElementById('close-modal').addEventListener('click', function() {
+                document.getElementById('prompt-modal').style.display = 'none';
+            });
+            
+            // Copiar prompt
+            document.getElementById('copy-prompt').addEventListener('click', function() {
+                const promptText = document.getElementById('prompt-text').textContent;
+                navigator.clipboard.writeText(promptText).then(() => {
+                    this.innerHTML = '<i class="fas fa-check"></i> ¡Copiado!';
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-copy"></i> Copiar Prompt';
+                    }, 2000);
+                });
+            });
+            
+            // Cerrar modal al hacer clic fuera
+            window.addEventListener('click', function(e) {
+                if (e.target === document.getElementById('prompt-modal')) {
+                    document.getElementById('prompt-modal').style.display = 'none';
+                }
+            });
+            
+            // Simular días completados para demostración
+            setTimeout(() => {
+                // Completar los primeros 3 días
+                const dayCards = document.querySelectorAll('.day-card');
+                for (let i = 0; i < 3; i++) {
+                    dayCards[i].classList.add('completed');
+                    const button = dayCards[i].querySelector('.btn-complete');
+                    button.innerHTML = '<i class="fas fa-check"></i> Completado';
+                    button.classList.remove('btn-complete');
+                    button.classList.add('btn-completed');
+                }
+                
+                completedDays = 3;
+                updateProgress();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
